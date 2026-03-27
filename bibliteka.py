@@ -16,7 +16,7 @@ class Bilioteka:
     def set_gramata(self, gramatasSaraksts):
 
         gr = {}
-        gr['nosaukiums'] = gramatasSaraksts.nosaukums
+        gr['nosaukums'] = gramatasSaraksts.nosaukums
         gr['autors'] = gramatasSaraksts.autors
         gr['izdosanasGads'] = gramatasSaraksts.izdosanasGads
         gr['pieejamiba'] = gramatasSaraksts.pieejamiba
@@ -25,29 +25,72 @@ class Bilioteka:
         print(self.gramatasSaraksts)
 
 
-    def del_gramata(self, autors):
-        print(autors)
+    def del_gramata(self):
+        #print(autors)
+        autors = input("Ievadi gramatas autoru:")
         # print(self.gramatasSaraksts)
         for sar, g in enumerate(self.gramatasSaraksts):
-            print(g)
+            # print(g)
             if g['autors'] == autors:
                 del self.gramatasSaraksts[sar]
                 # self.gramatasSaraksts.remove(sar)
             # print(sar)
-
+    def paradit_gramatas(self):
+        for sar, g in enumerate(self.gramatasSaraksts):
+            if g['pieejamiba'] == 1:
+                p = "Pieejama"
+            else:
+                p = "Nav pieejama"
+            print("Gramata:",g['nosaukums'])
+            print("Autors:", g['autors'])
+            print("Izdosanas gads:", g['izdosanasGads'])
+            print("Statuss:", p)
+    def status(self):
+        nos = input("Ievadi gramatas nosaukumu:")
+        pie = input("Ievadi gramatas pieejamibas statusu (True/False):")
+        if pie == "False":
+            p = 0
+        elif pie == "True":
+            p = 1
+        for sar, g in enumerate(self.gramatasSaraksts):
+            if g['nosaukums'] == nos:
+                g['pieejamiba'] = p
 gramata1 = Gramata()
 gramata1.nosaukums = "Dienasgramata"
 gramata1.autors = "Anna Liepina"
 gramata1.izdosanasGads = 2025
 gramata1.pieejamiba = 1
 
-gramata1.printData()
+# gramata1.printData()
 
 biblioteka1 = Bilioteka()
 biblioteka1.set_gramata(gramata1)
 
 # print(biblioteka1.gramatasSaraksts)
 
-biblioteka1.del_gramata(gramata1.autors)
+#biblioteka1.del_gramata(gramata1.autors)
 
-print(biblioteka1.gramatasSaraksts)
+#print(biblioteka1.gramatasSaraksts)
+
+# biblioteka1.paradit_gramatas()
+# biblioteka1.status()
+# biblioteka1.paradit_gramatas()
+izv  = 0
+while izv!=5:
+    print("1. Paradit gramatas informaciju")
+    print("2. Mainit gramatas pieejamibu")
+    print("3. Dzest gramatu")
+    print("4. Paradit visu gramatas sarakstu")
+    print("5. Iziet no programmas")
+    command = int(input("Izvelies darbibu"))
+
+    match command:
+        case 1:
+            print("Starting...")
+        case 2:
+            biblioteka1.status()
+        case 3:
+            biblioteka1.del_gramata()
+        case 4:
+            biblioteka1.paradit_gramatas()
+print("Darbiba ir pabeigta")
