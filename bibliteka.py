@@ -1,3 +1,12 @@
+import mysql.connector
+
+db = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="Klase12!",
+    database="biblioteka"
+)
+
 class Gramata:
     nosaukums = None
     autors = None
@@ -76,12 +85,13 @@ biblioteka1.set_gramata(gramata1)
 # biblioteka1.status()
 # biblioteka1.paradit_gramatas()
 izv  = 0
-while izv!=5:
+while izv!=6:
     print("1. Paradit gramatas informaciju")
     print("2. Mainit gramatas pieejamibu")
     print("3. Dzest gramatu")
     print("4. Paradit visu gramatas sarakstu")
-    print("5. Iziet no programmas")
+    print("5. Pievinot datu bazei")
+    print("6. Iziet no programmas")
     command = int(input("Izvelies darbibu"))
 
     match command:
@@ -93,4 +103,10 @@ while izv!=5:
             biblioteka1.del_gramata()
         case 4:
             biblioteka1.paradit_gramatas()
+        case 5:
+            cursor = db.cursor()
+            cursor.execute("")
+            cursor.close()
+            db.close()
+
 print("Darbiba ir pabeigta")
