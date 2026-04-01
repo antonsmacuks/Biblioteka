@@ -84,8 +84,8 @@ biblioteka1.set_gramata(gramata1)
 # biblioteka1.paradit_gramatas()
 # biblioteka1.status()
 # biblioteka1.paradit_gramatas()
-izv  = 0
-while izv!=6:
+command   = 0
+while command !=6:
     print("1. Paradit gramatas informaciju")
     print("2. Mainit gramatas pieejamibu")
     print("3. Dzest gramatu")
@@ -105,7 +105,12 @@ while izv!=6:
             biblioteka1.paradit_gramatas()
         case 5:
             cursor = db.cursor()
-            cursor.execute("")
+
+            sql = "INSERT INTO gramata (nosaukums, autors, izdosanasGads, pieejamiba) VALUES (%s, %s, %s, %s)"
+            values = (gramata1.nosaukums, gramata1.autors, gramata1.izdosanasGads, 1)
+
+            cursor.execute(sql,values)
+            db.commit()
             cursor.close()
             db.close()
 
